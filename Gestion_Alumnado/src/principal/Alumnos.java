@@ -1,34 +1,46 @@
 package principal;
 
+import java.time.LocalDate;
+
 public class Alumnos {
 
-	private String dni;
-	private int fechaNac;
+	private String nif;
+	private String nombre;
+	private LocalDate fechaNac;
 	private Ciclo ciclo;
 	private boolean repetidor;
 	
-	public Alumnos(String dni, int fechaNac, Ciclo ciclo, boolean repetidor) {
+	public Alumnos(String nif, String nombre, LocalDate fechaNac, Enum Ciclo, boolean repetidor) {
 		super();
-		this.dni = dni;
+		this.nif = nif;
+		this.nombre = nombre;
 		this.fechaNac = fechaNac;
 		this.ciclo = ciclo;
 		this.repetidor = repetidor;
 	}
 
+	public String getNif() {
+		return nif;
+	}
+
+	public void setNif(String nif) {
+		this.nif = nif;
+	}
+
 	public String getDni() {
-		return dni;
+		return nombre;
 	}
 
 	public void setDni(String dni) {
-		this.dni = dni;
+		this.nombre = dni;
 	}
 
-	public int getFechaNac() {
+	public LocalDate getFechaNac() {
 		return fechaNac;
 	}
 
-	public void setFechaNac(int fechaNac) {
-		this.fechaNac = fechaNac;
+	public LocalDate setFechaNac(LocalDate fechaNac) {
+		return this.fechaNac = fechaNac;
 	}
 
 	public Ciclo getCiclo() {
@@ -49,6 +61,9 @@ public class Alumnos {
 
 	@Override
 	public String toString() {
-		return "Alumnos [dni=" + dni + ", fechaNac=" + fechaNac + ", ciclo=" + ciclo + ", repetidor=" + repetidor + "]";
-	}
+		return "Alumnos [nif=" + nif + ", nombre=" + nombre + ", fechaNac=" + fechaNac + ", ciclo=" + ciclo + ", repetidor="
+				+ repetidor + "]";
+	}	
 }
+
+
