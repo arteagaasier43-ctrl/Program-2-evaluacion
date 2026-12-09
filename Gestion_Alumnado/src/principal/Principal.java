@@ -2,81 +2,118 @@ package principal;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Locale;
+import java.util.Collections;
+import java.util.ListIterator;
 import java.util.Scanner;
 
 public class Principal {
-	
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-	
-	ArrayList <Alumnos> alumnos=new  ArrayList<Alumnos>(); 
-				
-	Scanner teclado=new Scanner(System.in);
-				
-				
-				char opcion;
+    public static void main(String[] args) {
+        ArrayList<Alumnos> alumnos = new ArrayList<Alumnos>();
+        
+        Scanner teclado = new Scanner(System.in);
+        
+        alumnos.add(new Alumnos("nif1", "Asier",LocalDate.parse("2008-01-01"),Ciclo.DAM, true));
+        alumnos.add(new Alumnos("nif2", "Alba",LocalDate.parse("2007-01-01"),Ciclo.DAW, false));       
+        alumnos.add(new Alumnos("nif3", "Xabier",LocalDate.parse("2020-01-01"),Ciclo.DAM, true));
+        
+        for(Alumnos fecha:alumnos) {
+        	System.out.println(fecha.toString());
+        }
+        Collections.sort(alumnos);
+        
+        
+        for(Alumnos fecha:alumnos) {
+        	System.out.println(fecha.toString());
+        }
+        	
+        	
+        char opcion;
 
+        do {
+            System.out.println("Elija su opcion del menu");
+            System.out.println("Opcion A - Alta alumno");
+            System.out.println("Opcion B - Listado alumnos");
+            System.out.println("Opcion C - Listado informacion");
+            System.out.println("Opcion D - Modificar datos");
+            System.out.println("Opcion E -");
+            System.out.println("Opcion F");
+            System.out.println("G = salir");
 
-				do {
-					System.out.println("Eliga su opcion del menu");
-					System.out.println("Opcion A");			
-					System.out.println("Opcion B");
-					System.out.println("Opcion C");
-					System.out.println("Opcion D");
-					System.out.println("Opcion E");
-					System.out.println("Opcion F");
-					System.out.println("G=salir");
-					opcion=teclado.nextLine().charAt(0);
+            String entrada = teclado.nextLine().trim().toUpperCase();
+            opcion = entrada.isEmpty() ? ' ' : entrada.charAt(0);
 
-					switch(opcion) {
-					case 'A':
-						MenuA(alumnos, teclado);
-					case 'B':
-						MenuB(teclado);
-					case 'C':
-						MenuC(teclado);
-					case 'D':
-						MenuC(teclado);
-					case 'E':
-						MenuC(teclado);
-					case 'F':
-						MenuC(teclado);
-					case 'G':
-						MenuC(teclado);
-					}
+            switch (opcion) {
+                case 'A':
+                    MenuA(alumnos, teclado);
+                    break;
+                case 'B':
+                    MenuB(alumnos,teclado);
+                    break;
+                case 'C':
+                    MenuC(teclado);
+                    break;
+                case 'D':
+                	MenuD(alumnos,teclado);
+                    break;
+                case 'E':
+                	MenuE(alumnos, teclado);
+                    break;
+                case 'F':
+                	MenuF(alumnos,teclado);
+                    break;
+                case 'G':
+                    System.out.println("Saliendo...");
+                    break;
+                default:
+                    System.out.println("Opcion no valida.");
+                    break;
+            }
+        } while (opcion != 'G');
+    }
 
-				}while(opcion!='G' && opcion!='g');
-				System.out.println("Saliendo...");
+    public static void MenuA(ArrayList<Alumnos> alumnos, Scanner teclado) {
+        System.out.println("Introduce el DNI");
+        String nif = teclado.nextLine();
 
-			}
-			public static void MenuA(ArrayList<Alumnos> alumnos,Scanner teclado) {		
-				
-				if(alumnos.isEmpty()) {
-					System.out.println("AVISO: No hay alumnos introducidos");
-					return;
-				}
-				System.out.println("Introduce el DNI");
-				String nif=teclado.nextLine();
-				System.out.println("Introduce el nombre ");
-				String nombre=teclado.nextLine();
-				System.out.println("Introduce la fecha de nacimiento ");
-				LocalDate fechaNac=LocalDate.parse(teclado.nextLine(), null);
-				System.out.println("Cual es tu ciclo formativo DAM o DAW");
-				String cicloFor=teclado.nextLine();
-				System.out.println("Introduzca si es repetidor");
-				boolean repetidor=Boolean.parseBoolean(teclado.nextLine());
-				
-				
-				
+        System.out.println("Introduce el nombre");
+        String nombre = teclado.nextLine();
+
+        System.out.println("Introduce la fecha de nacimiento (YYYY-MM-DD)");
+        LocalDate fechaNac = LocalDate.parse(teclado.nextLine());
+
+        System.out.println("Cual es tu ciclo formativo DAM o DAW");
+        String ciclo = teclado.nextLine().trim().toUpperCase();
+
+        System.out.println("Introduzca si es repetidor (true/false)");
+        boolean repetidor = Boolean.parseBoolean(teclado.nextLine());
+
+        Alumnos registro = new Alumnos(nif, nombre, fechaNac, Ciclo.valueOf(ciclo), repetidor);
+
+        alumnos.add(registro);
+        System.out.println("Alumno guardado correctamente. Total: " + alumnos.size());
+    
+
 			
 
-			}public static void MenuB(Scanner teclado) {
+	}public static void MenuB(ArrayList<Alumnos> alumnos ,Scanner teclado) {
+				if(alumnos.isEmpty()) {
+					System.out.println("AVISO: No hay alumnos introducidos");	
+				}
+				ListIterator <Alumnos> itAlumno=alumnos.listIterator();
+				while(itAlumno.hasNext()) {
+					Alumnos alumno=itAlumno.next();
+				System.out.println(alumnos);	
+					
+				}
 				
-			}
-			public static void MenuC(Scanner teclado) {
 				
-			}public static void MenuE(ArrayList<Alumnos> alumnos,Scanner teclado) {
+	}public static void MenuC(Scanner teclado) {
+				
+				
+				
+				
+	}public static void MenuD(ArrayList<Alumnos> alumnos,Scanner teclado){
+				
 				if(alumnos.isEmpty()) {
 					System.out.println("AVISO: No hay alumnos introducidos");					
 				}else {
@@ -92,13 +129,35 @@ public class Principal {
 								
 								if(alumnos.get(i).equals(nifModif)) {
 									System.out.println("Introduce el nuevo dni");
-								
+										
 								}
 							}
 						}
 					}
+				
+				
+	}public static void MenuE(ArrayList<Alumnos> alumnos,Scanner teclado) {
+				if(alumnos.isEmpty()) {
+					System.out.println("AVISO: No hay alumnos introducidos");					
 				}
-			}
+				System.out.println("Introduce la edad del alumno");
+			
+	}public static void MenuF(ArrayList<Alumnos> alumnos ,Scanner teclado){
+				teclado.nextLine();
+				System.out.println("Introduce el nif del alumno a dar de baja ");
+				String nifBaja=teclado.nextLine();
+				
+				ListIterator <Alumnos> itAlumno=alumnos.listIterator();
+				
+				while(itAlumno.hasNext()) {
+					Alumnos alumno=itAlumno.next();
+					
+					
+				}
+				
+	}
+		
+}
 		
 
 

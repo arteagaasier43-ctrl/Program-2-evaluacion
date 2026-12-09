@@ -2,7 +2,9 @@ package principal;
 
 import java.time.LocalDate;
 
-public class Alumnos {
+import java.time.LocalDate;
+
+public class Alumnos implements Comparable<Alumnos>{
 
 	private String nif;
 	private String nombre;
@@ -10,7 +12,7 @@ public class Alumnos {
 	private Ciclo ciclo;
 	private boolean repetidor;
 	
-	public Alumnos(String nif, String nombre, LocalDate fechaNac, Enum Ciclo, boolean repetidor) {
+	public Alumnos(String nif, String nombre, LocalDate fechaNac, Ciclo ciclo, boolean repetidor) {
 		super();
 		this.nif = nif;
 		this.nombre = nombre;
@@ -25,14 +27,6 @@ public class Alumnos {
 
 	public void setNif(String nif) {
 		this.nif = nif;
-	}
-
-	public String getDni() {
-		return nombre;
-	}
-
-	public void setDni(String dni) {
-		this.nombre = dni;
 	}
 
 	public LocalDate getFechaNac() {
@@ -63,7 +57,19 @@ public class Alumnos {
 	public String toString() {
 		return "Alumnos [nif=" + nif + ", nombre=" + nombre + ", fechaNac=" + fechaNac + ", ciclo=" + ciclo + ", repetidor="
 				+ repetidor + "]";
-	}	
+	}
+
+	@Override
+	public int compareTo(Alumnos otro) {
+			
+		return 0;
+			/*if(otro.getCiclo()==this.getCiclo()) 	
+			return this.nombre.compareTo(nombre);
+			return this.ciclo.compareTo(otro.getCiclo());
+			*/
+			//return Boolean.compare(otro.repetidor, repetidor);Para booleans de true a false 
+			//return otro.getFechaNac().getYear() - this.getFechaNac().getYear(); Para la fecha Fecha de menior a mayor
+		}
 }
 
 
