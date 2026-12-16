@@ -7,7 +7,7 @@ public class MainLogger1 {
 	
     public static void main(String[] args) {
     		//Todo esto es para configurar los loggers
-    	
+    	//  1 Crear el logger
     		Logger logger = Logger.getLogger(MainLogger1.class.getName());		
     		logger.setUseParentHandlers(false);
     		
